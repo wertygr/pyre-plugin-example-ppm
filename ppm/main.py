@@ -17,7 +17,9 @@ from rich.progress import (
 
 
 from plugins.plugin_tools.plugin_types import CommandContext, PluginApi, PluginData
-from plugins.plugin_tools.lib.base import base_destructor
+from plugins.plugin_tools.lib.base import base_destructor,
+from pyre_core import CommandMap, NOP
+import pyre_core
 from rich import box
 from rich.table import Table
 from rich.text import Text
@@ -37,11 +39,20 @@ from .const import (
     ZIP_FILE,
 )
 
+CommandMap({
+    "install": NOP,
+    "uninstall": NOP,
+    "update": NOP,
+    "ls": NOP,
+    "clean": NOP,
+    "version": NOP,
+}, prefix=("_ppm_", ))
 
 # ______________________________________________________________________________________
 
 def destructor(plugin_space: dict) -> None:
     plugin_space.pop(PLUGIN_NAME, None)
+    pyre_core.completer_map.pop("_ppm_", None)
     base_destructor(__package__)
 
 
